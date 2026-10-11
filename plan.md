@@ -5,7 +5,7 @@
 **Audience:** Project owner + engineering team
 **Gate:** Do not start substantial implementation until §2 decisions are answered and §6 Milestone M0 passes.
 
-**Current evidence record:** [M0 checklist](./docs/M0_CHECKLIST.md). M0 is **IN PROGRESS**, not passed. The project initially had no root Git metadata; a new local baseline is now being established from the preserved working tree. A pre-existing history/diff cannot be reconstructed.
+**Current evidence record:** [M0 checklist](./docs/M0_CHECKLIST.md). M0 is **IN PROGRESS**, not passed. The project initially had no root Git metadata; a new baseline is now committed and pushed to the private GitHub repository. Pre-existing PaperOS history/diff cannot be reconstructed.
 
 ---
 
@@ -422,12 +422,14 @@ Every milestone: describe behavior → implement → run tests → test failure 
 - `npm run build` passed after the current frontend changes (TypeScript + Vite); Vite warned about chunks over 500 kB. A focused Node error-formatting suite passed 4/4, with Node's experimental type-stripping warning.
 - `cargo fmt --manifest-path src-tauri\Cargo.toml -- --check` passed. `cargo test --manifest-path src-tauri\Cargo.toml` passed 5/5, including traversal, Windows junction, and TeX-source path validation regressions.
 - Browser smoke at 1280×850 verified Programming and Settings replace the editor; while in Programming the editor is `display:none`, the editor bottom panel is absent, and there is no horizontal overflow. This is a browser-only smoke test, not native acceptance. Browser console recorded one `/favicon.ico` 404.
-- Preliminary CycloneDX 1.5 SBOMs exist: npm (95 components) and Rust (304 components). They are not a completed dependency/license/redistribution audit; there is no verified machine-readable license decision report or license CI gate. Python dependencies and bundled/downloaded executable redistribution obligations remain unresolved.
+- Preliminary CycloneDX 1.5 SBOMs exist: npm (95 components) and Rust (304 components), plus a generated normalized inventory at [docs/audit/license-report.json](./docs/audit/license-report.json). These are not a completed dependency/license/redistribution audit; there is no verified license-policy gate in CI. Python dependencies and bundled/downloaded executable redistribution obligations remain unresolved.
 - Tectonic 0.17.0 compiled the real demo TeX fixture and an intentionally broken fixture produced an undefined-control-sequence diagnostic. `--untrusted` disabled a `\write18` payload. The compiled PDF was not verified in the application's PDF.js workflow; editor-buffer-to-compile behavior and offline/cache behavior remain unverified.
 - A direct Python stdout/stderr fixture ran outside PaperOS. No PaperOS script runner, streamed UI output, run records, complete source snapshots, hash-based provenance, or stale-state behavior has been demonstrated. A manual Windows process experiment showed parent-only termination leaves a child alive; `taskkill /T /F` removed it, but PaperOS does not yet implement or test process-tree cancellation.
 - Five native Rust tests pass for selected path boundaries: parent traversal is rejected before outside-directory creation; a Windows junction escape is rejected; and TeX paths require project-relative `.tex` paths. These are not comprehensive filesystem-security/privacy tests. Tauri capabilities were inspected and appear limited to `core:default` and `dialog:allow-open`; no export enforcement, secret-leakage, approval-invalidation, idle-network, archive-integrity, or outgoing-Git-history scan acceptance has been demonstrated.
-- The existing Windows NSIS installer is present at `src-tauri/target/release/bundle/nsis/PaperOS_0.1.0_x64-setup.exe` (17,219,427 bytes; SHA-256 `748D763A6E81371BDFD9CF1581A209E79A997DED315416778D6B9086E155F338`). It is prior build evidence, not a rebuild of the current working tree. macOS and Linux builds/acceptance are absent and must not be claimed.
+- A fresh `npx tauri build --bundles nsis` passed using the installed VS 2022 Build Tools and an isolated `CARGO_TARGET_DIR`, without replacing the previous installer. The new unsigned installer is 17,223,791 bytes (SHA-256 `D4A2651970DE27DF0C26260D03853BC65DF63D8FD8182AD9C4D6DFB5EABD7121`); its executable displayed a PaperOS window for 8 seconds and closed gracefully. Installer installation/uninstallation and full workflow acceptance remain unverified. The prior installer is preserved. macOS and Linux builds/acceptance are absent and must not be claimed.
+- Rechecking the CycloneDX SBOMs found nonempty license fields on all 95 npm and 304 Rust components, but this is not a completed compatibility/redistribution review; a separate package-metadata scan found gaps to reconcile. The Tectonic executable is `engine/bin/tectonic-x86_64-pc-windows-msvc.exe` (0.17.0; SHA-256 `99FFCFDBF1EBF8BDDA9E791942E3D06AEDB12463FDDC33F07DE6F5211C8BF08D`), with exact binary provenance/redistribution evidence still open.
 - Before local repository initialization, the requested Git commands failed because `D:\python learning\Research` had no `.git` directory. The pre-existing PaperOS history and original working-tree diff therefore cannot be reconstructed. A complete verified copy was made before Git changes; the new local baseline includes all reviewed project files while excluding generated dependencies/builds and retained upstream research clones. Exact commit contents and private remote are recorded in [the M0 checklist](./docs/M0_CHECKLIST.md).
+- The reviewed 52-file initial baseline is committed on `main` and pushed to the private [PaperOS GitHub repository](https://github.com/Mrimmesh/paperos). The local worktree is clean; the pushed commit hash and complete manifest are in [the M0 checklist](./docs/M0_CHECKLIST.md).
 
 Accordingly, M0.1–M0.5 remain incomplete and **M0 has not passed**. D1–D7 remain provisional and unapproved. Do not begin S1–S6 feature implementation before all M0 gates have evidence and the owner approves the decisions.
 
@@ -567,7 +569,7 @@ Items tagged **[K]** above were not re-verified against upstream in this session
 
 ## Appendix B — Immediate next actions (after approval)
 
-1. Restore or identify the correct Git repository so the baseline and changed-file diff can be reviewed.
-2. Complete M0 gates in order; record evidence and limitations in [docs/M0_CHECKLIST.md](./docs/M0_CHECKLIST.md). Do not weaken a failed security/privacy criterion.
+1. Complete the real native desktop LaTeX→PDF.js acceptance workflow and record exact evidence in [docs/M0_CHECKLIST.md](./docs/M0_CHECKLIST.md).
+2. Complete remaining M0.1 supply-chain/license and M0.3–M0.5 acceptance checks; stop at any failed security/privacy criterion rather than weakening it.
 3. Review M0 findings with the owner and resolve D1–D7; update ADRs and platform claims from evidence.
 4. Re-issue this plan with approved decisions and updated estimates. Start S1 only after M0 passes and the owner approves the architecture.
