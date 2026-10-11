@@ -1,0 +1,44 @@
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+.paperos/local/
+
+# Local environments and generated build/test output
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+target/
+build/
+.playwright-mcp/
+
+# Local scanner logs and reports
+engine/bin/security-output/
+
+# Research source clones; keep these local rather than redistributing them
+engine/latex-desktop-studio/
+engine/Oleafly/
+engine/Scribe/
+engine/Shoulders/
+engine/tectonic/
+engine/YouResearch/
+
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+.npmrc
+.pypirc
+.netrc
+.aws/
+.ssh/
+credentials.json
+**/credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*

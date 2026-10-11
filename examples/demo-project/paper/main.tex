@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\title{A Bayesian Analysis of Field Observations}
+\author{Research Group}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate a treatment effect from field observations and report a posterior
+interval. This sample document is intentionally self-contained.
+\end{abstract}
+
+\section{Results}
+The estimated effect is positive, with uncertainty shown in Figure~\ref{fig:posterior}.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(240,115)
+\put(20,15){\line(1,0){205}}
+\put(20,15){\line(0,1){88}}
+\qbezier(28,20)(80,102)(122,98)
+\qbezier(122,98)(170,92)(216,20)
+\put(20,2){\makebox(205,10){Treatment effect}}
+\put(2,58){\makebox(15,10){Density}}
+\end{picture}
+\caption{Illustrative posterior density for the treatment effect.}
+\label{fig:posterior}
+\end{figure}
+
+\end{document}

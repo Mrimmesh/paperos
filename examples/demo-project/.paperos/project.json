@@ -1,0 +1,21 @@
+{
+  "schema": "paperos.project/1",
+  "projectId": "6844fc17-f797-469b-b247-b83ff1a0d76e",
+  "name": "Example Study",
+  "documents": {
+    "main": "paper/main.tex",
+    "engine": "tectonic"
+  },
+  "groups": {
+    "documents": ["paper/**"],
+    "code": ["src/**"],
+    "outputs": ["figures/**"]
+  },
+  "python": {
+    "mode": "managed",
+    "lockfile": "requirements.lock"
+  },
+  "visibility": {
+    "default": "private"
+  }
+}
